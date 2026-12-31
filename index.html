@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nohria King</title>
+<meta name="theme-color" content="#1877f2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--b:#1877f2;--bd:#145dbf;--bs:#e7f3ff;--bg:#f0f2f5;--c:#fff;--br:#dadde1;--t:#050505;--m:#65676b;--g:#31a24c}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Noto Nastaliq Urdu",sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:0;z-index:100;background:var(--c);border-bottom:1px solid var(--br);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo,.av{border-radius:50%;background:var(--b);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo{width:38px;height:38px}
+.av{width:38px;height:38px;background:var(--bs);color:var(--b);font-size:14px}
+h1{font-size:20px;color:var(--b);letter-spacing:-.3px}
+small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--m)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pill{background:var(--bg);border:0;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;color:var(--t)}
+.wrap{max-width:640px;margin:12px auto;padding:0 10px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--c);border:1px solid var(--br);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.head{display:flex;align-items:center;gap:10px}
+.sub{font-size:11px;color:var(--m)}
+.muted{font-size:13px;color:var(--m);line-height:1.5}
+.body{font-size:15px;line-height:1.6;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #e4e6eb;padding-top:8px;margin-top:8px}
+.thread{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding:6px 2px;margin:10px 0}
+.msg{max-width:82%;display:flex;flex-direction:column}
+.me{align-self:flex-end;align-items:flex-end}.ot{align-self:flex-start;align-items:flex-start}
+.who{font-size:11px;color:var(--m);padding:0 6px 3px}
+.bub{padding:9px 14px;border-radius:18px;font-size:14px;line-height:1.5;word-break:break-word;background:#e4e6eb}
+.me .bub{background:var(--b);color:#fff;border-bottom-right-radius:4px}.ot .bub{border-bottom-left-radius:4px}
+.composer{display:flex;gap:8px;align-items:center;border-top:1px solid #e4e6eb;padding-top:10px}
+.composer input{margin:0;border-radius:999px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--br);border-radius:10px;font-size:14px;background:var(--bg);color:var(--t);margin:6px 0 10px}
+input:focus,textarea:focus{outline:2px solid var(--b);background:#fff}
+.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--bd)}.btn:focus-visible,.pill:focus-visible,.nb:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+.alt{background:var(--bg);color:var(--t)}.alt:hover{background:#e4e6eb}
+.liked{background:var(--bs);color:var(--b)}
+.bad{background:#ffebee;color:#c62828}.bad:hover{background:#ffcdd2}
+.full{width:100%}
+.warn,.confirm,.alert{border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;margin-bottom:12px}
+.warn{background:#fff8e1;border:1px solid #ffe082;color:#7c4d00}
+.confirm{display:none;background:#fff5f5;border:1px solid #ef9a9a;color:#b71c1c;margin:10px 0 0}
+.alert{display:none;background:#ffebee;border:1px solid #ef9a9a;color:#b71c1c;font-weight:600}
+.note{background:var(--bs);border:1px solid #cfe3ff;color:#0d47a1;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--c);border:1px solid var(--br);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--b)}
+.bar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--b)}
+.tag{background:var(--bs);color:var(--b);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.li{border-top:1px solid #e4e6eb;padding-top:10px;margin-top:10px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--c);border-top:1px solid var(--br);display:grid;grid-template-columns:repeat(7,1fr);padding:5px 2px calc(5px + env(safe-area-inset-bottom,0px))}
+.nb{background:0;border:0;color:var(--m);font-size:10px;font-weight:600;padding:4px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nb.on{color:var(--b);background:var(--bs);font-weight:700}
+.toast{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:12px;left:12px;margin-left:auto;max-width:340px;z-index:200;background:#1c1e21;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">NK</div><div><h1>Nohria King</h1><small><i class="dot"></i><span id="hdrUser" dir="auto"></span></small></div></div>
+  <div class="row" style="margin:0"><button class="pill" data-act="nav" data-id="profile">Profile</button><button class="pill" data-act="admin">Admin</button></div>
+</header>
+<div class="toast" id="toast" role="status"></div>
+<main class="wrap">
+<div class="alert" id="storageAlert">Storage warning: changes could not be saved on this device (storage full or blocked). They will be lost when you close the app.</div>
+
+<section id="posts" class="sec on">
+  <div class="card">
+    <div class="head"><div class="av" id="cAv"></div><div><b id="cName" dir="auto"></b><div class="sub">Share an update with the community</div></div></div>
+    <textarea id="postText" rows="2" maxlength="500" dir="auto" placeholder="What's on your mind? / دل کی بات لکھیں..." style="margin-top:10px"></textarea>
+    <input id="postMedia" maxlength="120" dir="auto" placeholder="Optional photo/video label (text only)">
+    <button class="btn full" data-act="post">Post to feed</button>
+  </div>
+  <div id="postsList"></div>
+</section>
+
+<section id="chat" class="sec">
+  <div class="card">
+    <div class="title"><div><b>Community group chat</b><div class="sub">Saved on this device • last 150 messages</div></div><span class="tag" id="voiceTag">Voice: idle</span></div>
+    <div class="row" style="margin-top:0">
+      <button class="btn alt" data-act="voice">🎙 Voice room</button>
+      <button class="btn alt" data-act="demo" data-id="Voice notes are a demo here: nothing is recorded.">🎤 Voice note</button>
+      <button class="btn alt" data-act="demo" data-id="Attachments are not available in this demo.">📎 Attach</button>
+    </div>
+    <div class="thread" id="thread"></div>
+    <div class="composer"><input id="chatIn" maxlength="500" dir="auto" placeholder="Write a message / پیغام لکھیں..."><button class="btn" data-act="send">Send</button></div>
+  </div>
+</section>
+
+<section id="market" class="sec">
+  <div class="warn"><b>Marketplace warning:</b> Payment is directly between buyer and seller, at your own responsibility ("ادائیگی اپنی ذمہ داری پر"). Report and Block work on this device only.</div>
+  <div class="card">
+    <div class="title"><b>Nohria marketplace</b><span class="tag">Direct deals</span></div>
+    <input id="mName" maxlength="100" dir="auto" placeholder="Product name / چیز کا نام...">
+    <input id="mPrice" type="number" min="1" max="1000000000" placeholder="Price">
+    <textarea id="mDesc" rows="2" maxlength="300" dir="auto" placeholder="Description and seller contact details"></textarea>
+    <button class="btn" data-act="addmkt">List product</button>
+  </div>
+  <div id="mktList"></div>
+  <div class="card" id="blkCard" style="display:none"><div class="title"><b>Blocked items</b><span class="tag" id="blkCount">0</span></div><div id="blkList"></div></div>
+</section>
+
+<section id="funding" class="sec">
+  <div class="warn"><b>Funding disclaimer:</b> Local demo only. No money is collected or sent. "Verified (Preview)" is a test label, not real verification. Real fundraising needs a backend, real checks and a privacy policy.</div>
+  <div class="card">
+    <div class="title"><b>Charity and funding requests</b><span class="tag">Preview</span></div>
+    <input id="fTitle" maxlength="100" dir="auto" placeholder="Request title / درخواست کا عنوان...">
+    <input id="fGoal" type="number" min="1" max="1000000000" placeholder="Target amount (e.g. 50000)">
+    <button class="btn" data-act="addfund">Submit request</button>
+  </div>
+  <div id="fundList"></div>
+</section>
+
+<section id="applications" class="sec">
+  <div class="card">
+    <div class="title"><b>Submit application</b></div>
+    <input id="aSub" maxlength="100" dir="auto" placeholder="Subject / درخواست کا موضوع...">
+    <textarea id="aDet" rows="2" maxlength="500" dir="auto" placeholder="Details / تفصیل لکھیں..."></textarea>
+    <button class="btn" data-act="addapp">Submit application</button>
+  </div>
+  <div id="appList"></div>
+</section>
+
+<section id="study" class="sec">
+  <div class="card">
+    <div class="title"><b>Study groups</b></div>
+    <input id="sName" maxlength="100" dir="auto" placeholder="Group or subject name...">
+    <input id="sRes" maxlength="150" dir="auto" placeholder="Notes, book or PDF title">
+    <button class="btn" data-act="addstudy">Create group</button>
+  </div>
+  <div id="studyList"></div>
+</section>
+
+<section id="alerts" class="sec">
+  <div class="card"><div class="title"><b>Overview</b><span class="tag">Local demo</span></div><p class="muted">Everything here is saved on this device only. Sharing between people needs a backend.</p></div>
+  <div class="stats">
+    <div class="stat"><b id="stP">0</b><span class="muted">Feed posts</span></div>
+    <div class="stat"><b id="stM">0</b><span class="muted">Active products</span></div>
+    <div class="stat"><b id="stA">0</b><span class="muted">Applications</span></div>
+    <div class="stat"><b id="stS">0</b><span class="muted">Study groups</span></div>
+  </div>
+  <div class="card"><div class="title"><b>Notifications (max 50)</b></div><div id="notifList" class="muted"></div></div>
+</section>
+
+<section id="profile" class="sec">
+  <div class="card">
+    <div class="title"><b>Profile</b></div>
+    <p class="muted">Saved on this device. Real Gmail or Facebook sign-in needs a backend.</p>
+    <div class="row"><button class="btn" data-act="login" data-id="Gmail User">Preview Gmail login</button><button class="btn alt" data-act="login" data-id="Facebook User">Preview Facebook login</button></div>
+    <div class="li">
+      <input id="pName" maxlength="60" dir="auto" placeholder="Full name / پورا نام...">
+      <input id="pBio" maxlength="120" dir="auto" placeholder="Bio, role or city">
+      <div class="row" style="margin-top:0"><button class="btn" data-act="saveprof">Save profile</button><button class="btn bad" data-act="clearask">ڈیٹا صاف کریں (Clear all data)</button></div>
+      <div class="confirm" id="clearBox" dir="auto"><b>کیا آپ واقعی سارا ڈیٹا مٹانا چاہتے ہیں؟</b> This erases all posts, chat, products, applications, study groups and your profile on this device.
+        <div class="row"><button class="btn bad" data-act="clearyes">ہاں، صاف کریں (Yes, clear)</button><button class="btn alt" data-act="clearno">منسوخ (Cancel)</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="adminPanel" class="sec">
+  <div class="card">
+    <div class="title"><b>Admin panel</b><span class="tag" id="lockTag">Locked</span></div>
+    <div class="warn"><b>Security note:</b> This PIN is only a demo lock inside the app file and anyone can extract it. It locks again when you leave this page. Real admin roles need a server.</div>
+    <div id="pinBox"><input id="pin" type="password" placeholder="Enter admin PIN"><div class="row" style="margin-top:0"><button class="btn" data-act="unlock">Unlock</button><button class="btn alt" data-act="nav" data-id="posts">Back to feed</button></div></div>
+    <div id="adminBody" style="display:none"><div id="admFund"></div><div id="admRep" class="li"></div><div class="row"><button class="btn bad" data-act="lock">Lock admin</button></div></div>
+  </div>
+</section>
+</main>
+
+<nav class="bnav">
+  <button class="nb on" data-act="nav" data-id="posts"><span>📰</span>Feed</button>
+  <button class="nb" data-act="nav" data-id="chat"><span>💬</span>Chat</button>
+  <button class="nb" data-act="nav" data-id="market"><span>🛍️</span>Market</button>
+  <button class="nb" data-act="nav" data-id="funding"><span>🤝</span>Funding</button>
+  <button class="nb" data-act="nav" data-id="applications"><span>📄</span>Apps</button>
+  <button class="nb" data-act="nav" data-id="study"><span>📚</span>Study</button>
+  <button class="nb" data-act="nav" data-id="alerts"><span>🔔</span>Alerts</button>
+</nav>
+
+<script>
+const KEY="nohria_king_v5",PIN="NK-ADMIN-2026";
+const CAP={notifs:50,reports:50,funding:50,chat:150,posts:100,market:100,apps:100,study:100,blocked:200,reported:200};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=p=>p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmt=t=>t?new Date(t).toLocaleString([],{dateStyle:"short",timeStyle:"short"}):"";
+const init=n=>(Array.from((n||"").trim())[0]||"?").toUpperCase();
+let failed=false,openId=null,admin=false,timer;
+const def=()=>({user:{id:uid("user"),name:"Guest Member",bio:""},voice:false,
+  chat:[{id:"m0",uid:"sys",name:"System",text:"Welcome to the Nohria King group chat.",t:Date.now()}],
+  posts:[],market:[],funding:[{id:"f0",title:"Student Book Support (Sample)",goal:20000,raised:0,verified:false}],
+  apps:[],study:[],notifs:[],reports:[],blocked:[],reported:[]});
+function load(){const d=def();try{const r=localStorage.getItem(KEY);if(!r)return d;const p=JSON.parse(r),s={...d,...p,user:{...d.user,...(p.user||{})}};
+  for(const k in CAP)if(!Array.isArray(s[k]))s[k]=d[k];return s}catch(e){return d}}
+let S=load();
+const own=x=>x.uid===S.user.id;
+function save(){for(const k in CAP)S[k]=k==="chat"?S[k].slice(-CAP[k]):S[k].slice(0,CAP[k]);
+  try{localStorage.setItem(KEY,JSON.stringify(S));failed=false}catch(e){failed=true}
+  $("storageAlert").style.display=failed?"block":"none";return !failed}
+function toast(m){const b=$("toast");b.textContent=m;b.style.display="block";clearTimeout(timer);timer=setTimeout(()=>b.style.display="none",2800)}
+function note(m){S.notifs.unshift(m);save();renderAlerts();toast(m)}
+function scrollChat(){const t=$("thread");t.scrollTop=t.scrollHeight}
+function nav(id){if(id!=="adminPanel"&&admin){admin=false;syncAdmin()}
+  $("clearBox").style.display="none";
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  window.scrollTo(0,0);if(id==="chat")scrollChat()}
+function syncAdmin(){$("lockTag").textContent=admin?"Unlocked":"Locked";$("pinBox").style.display=admin?"none":"block";$("adminBody").style.display=admin?"block":"none";if(admin)renderAdmin()}
+function syncUser(){$("hdrUser").textContent=S.user.name+" • saved on this device";$("cName").textContent=S.user.name;$("cAv").textContent=init(S.user.name);$("pName").value=S.user.name;$("pBio").value=S.user.bio||"";
+  $("voiceTag").textContent=S.voice?"Voice: demo on":"Voice: idle"}
+
+function renderPosts(){$("postsList").innerHTML=S.posts.length?S.posts.map(p=>{const id=esc(p.id);return `<div class="card"><div class="head"><div class="av">${esc(init(p.name))}</div><div><b dir="auto">${esc(p.name)}</b><div class="sub">${fmt(p.t)}</div></div></div><div class="body" dir="auto">${esc(p.text)}</div>${p.media?`<div class="sub" dir="auto">📎 ${esc(p.media)}</div>`:""}<div class="acts"><button class="btn alt ${p.likedBy.includes(S.user.id)?"liked":""}" data-act="like" data-id="${id}">👍 ${p.likedBy.length}</button><button class="btn alt" data-act="copy" data-id="${id}">Copy</button>${own(p)?`<button class="btn bad" data-act="delpost" data-id="${id}">Delete</button>`:""}</div></div>`}).join(""):`<div class="card muted">No posts yet. Write the first one above.</div>`}
+function renderChat(){$("thread").innerHTML=S.chat.map(m=>{const me=m.uid===S.user.id;return `<div class="msg ${me?"me":"ot"}"><div class="who" dir="auto">${me?"You":esc(m.name)} ${fmt(m.t)}</div><div class="bub" dir="auto">${esc(m.text)}</div></div>`}).join("");scrollChat()}
+function renderMarket(){const vis=S.market.filter(m=>!S.blocked.includes(m.id)),blk=S.market.filter(m=>S.blocked.includes(m.id));
+  $("mktList").innerHTML=vis.length?vis.map(m=>{const id=esc(m.id),o=openId===m.id;return `<div class="card"><div class="title"><b dir="auto">${esc(m.name)}</b><span class="tag">Price: ${Number(m.price)}</span></div><div class="muted" dir="auto">${esc(m.desc||"No details added. Pay at your own risk.")}</div><div class="sub" dir="auto">Seller: ${esc(m.seller)}</div>${o?`<div class="note" dir="auto">Seller: <b>${esc(m.seller)}</b>. Contact details are in the description above. Nothing is sent automatically.</div>`:""}<div class="acts"><button class="btn" data-act="contact" data-id="${id}">${o?"Hide seller info":"Show seller info"}</button><button class="btn alt" data-act="report" data-id="${id}">${S.reported.includes(m.id)?"Reported":"Report"}</button><button class="btn bad" data-act="block" data-id="${id}">Block</button>${own(m)?`<button class="btn bad" data-act="delmkt" data-id="${id}">Delete</button>`:""}</div></div>`}).join(""):`<div class="card muted">No active products. List the first one above.</div>`;
+  $("blkCard").style.display=blk.length?"block":"none";$("blkCount").textContent=blk.length;
+  $("blkList").innerHTML=blk.map(m=>`<div class="li"><b dir="auto">${esc(m.name)}</b><div class="row"><button class="btn alt" data-act="unblock" data-id="${esc(m.id)}">Unblock</button>${own(m)?`<button class="btn bad" data-act="delmkt" data-id="${esc(m.id)}">Delete</button>`:""}</div></div>`).join("")}
+function renderFunding(){$("fundList").innerHTML=S.funding.map(f=>{const p=Math.min(100,Math.round(f.raised/f.goal*100));return `<div class="card"><div class="title"><b dir="auto">${esc(f.title)}</b><span class="tag">${f.verified?"Verified (Preview)":"Unverified"}</span></div><div class="muted">Demo counter: <b>${f.raised}</b> of ${f.goal} (${p}%)</div><div class="bar"><i style="width:${p}%"></i></div><button class="btn" data-act="donate" data-id="${esc(f.id)}">Demo +500 (no payment)</button></div>`}).join("")}
+function renderApps(){$("appList").innerHTML=S.apps.length?S.apps.map(a=>`<div class="card"><div class="title"><b dir="auto">${esc(a.sub)}</b><span class="tag">Saved locally</span></div><div class="muted" dir="auto">${esc(a.det)}</div><div class="sub" dir="auto">By ${esc(a.name)}</div></div>`).join(""):`<div class="card muted">No applications yet.</div>`}
+function renderStudy(){$("studyList").innerHTML=S.study.length?S.study.map(s=>`<div class="card"><div class="title"><b dir="auto">${esc(s.name)}</b></div><div class="muted" dir="auto">Material: ${esc(s.res)}</div><div class="row"><button class="btn alt" data-act="studynote" data-id="${esc(s.id)}">Open study note</button></div></div>`).join(""):`<div class="card muted">No study groups yet.</div>`}
+function renderAlerts(){$("stP").textContent=S.posts.length;$("stM").textContent=S.market.filter(m=>!S.blocked.includes(m.id)).length;$("stA").textContent=S.apps.length;$("stS").textContent=S.study.length;
+  $("notifList").innerHTML=S.notifs.length?S.notifs.slice(0,10).map(n=>`<div class="li" dir="auto">• ${esc(n)}</div>`).join(""):"No notifications yet."}
+function renderAdmin(){$("admFund").innerHTML=`<div class="title"><b>Funding preview queue</b></div>`+S.funding.map(f=>`<div class="li"><b dir="auto">${esc(f.title)}</b> • ${f.verified?"Verified (Preview)":"Unverified"}<div class="row"><button class="btn alt" data-act="verify" data-id="${esc(f.id)}">${f.verified?"Mark unverified":"Mark verified (preview)"}</button></div></div>`).join("");
+  $("admRep").innerHTML=`<div class="title"><b>Local reports (${S.reports.length})</b></div>`+(S.reports.length?S.reports.map(r=>`<div class="li muted" dir="auto">• ${esc(r)}</div>`).join(""):`<div class="muted">No reports yet.</div>`)}
+function renderAll(){syncUser();renderPosts();renderChat();renderMarket();renderFunding();renderApps();renderStudy();renderAlerts();syncAdmin()}
+
+const need=(v,m)=>{if(!v){toast(m);return false}return true};
+const find=(a,id)=>S[a].find(x=>x.id===id);
+const ACT={
+  nav:id=>nav(id),
+  admin:()=>{nav("adminPanel");syncAdmin()},
+  unlock:()=>{const i=$("pin");if(i.value.trim()!==PIN)return toast("Wrong PIN.");i.value="";admin=true;syncAdmin();toast("Admin unlocked. It locks again when you leave.")},
+  lock:()=>{admin=false;syncAdmin();nav("posts")},
+  demo:m=>toast(m),
+  post:()=>{const t=$("postText").value.trim();if(!need(t,"Write something before posting."))return;
+    S.posts.unshift({id:uid("p"),uid:S.user.id,name:S.user.name,text:t,media:$("postMedia").value.trim(),likedBy:[],t:Date.now()});
+    $("postText").value="";$("postMedia").value="";renderPosts();note("Post published.")},
+  like:id=>{const p=find("posts",id);if(!p)return;const i=p.likedBy.indexOf(S.user.id);i<0?p.likedBy.push(S.user.id):p.likedBy.splice(i,1);save();renderPosts()},
+  copy:id=>{const p=find("posts",id);if(!p)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p.name+": "+p.text).then(()=>toast("Post text copied."),()=>toast("Copy is blocked here."));else toast("Copy is not available here.")},
+  delpost:id=>{const i=S.posts.findIndex(x=>x.id===id);if(i<0||!own(S.posts[i]))return;S.posts.splice(i,1);save();renderPosts();renderAlerts();toast("Post deleted.")},
+  send:()=>{const i=$("chatIn"),t=i.value.trim();if(!need(t,"Type a message first."))return;
+    S.chat.push({id:uid("m"),uid:S.user.id,name:S.user.name,text:t,t:Date.now()});i.value="";save();renderChat()},
+  voice:()=>{S.voice=!S.voice;syncUser();note(S.voice?"Voice room demo is on (nothing is recorded).":"Voice room demo is off.")},
+  addmkt:()=>{const n=$("mName").value.trim(),p=Number($("mPrice").value);if(!need(n,"Enter a product name.")||!need(p>0,"Enter a valid price."))return;
+    S.market.unshift({id:uid("k"),uid:S.user.id,seller:S.user.name,name:n,price:p,desc:$("mDesc").value.trim()});
+    ["mName","mPrice","mDesc"].forEach(i=>$(i).value="");renderMarket();renderAlerts();note("Product listed.")},
+  contact:id=>{openId=openId===id?null:id;renderMarket()},
+  report:id=>{const m=find("market",id);if(!m)return;if(S.reported.includes(id))return toast("Already reported.");
+    S.reported.unshift(id);S.reports.unshift('"'+m.name+'" by '+m.seller);save();renderMarket();note("Report saved on this device only.")},
+  block:id=>{if(!S.blocked.includes(id))S.blocked.unshift(id);if(openId===id)openId=null;save();renderMarket();renderAlerts();toast("Hidden on this device. You can unblock it below.")},
+  unblock:id=>{S.blocked=S.blocked.filter(x=>x!==id);save();renderMarket();renderAlerts();toast("Product unblocked.")},
+  delmkt:id=>{const i=S.market.findIndex(x=>x.id===id);if(i<0||!own(S.market[i]))return;S.market.splice(i,1);
+    S.blocked=S.blocked.filter(x=>x!==id);S.reported=S.reported.filter(x=>x!==id);if(openId===id)openId=null;save();renderMarket();renderAlerts();toast("Product deleted.")},
+  addfund:()=>{const t=$("fTitle").value.trim(),g=Number($("fGoal").value);if(!need(t,"Enter a request title.")||!need(g>0,"Enter a goal above 0."))return;
+    S.funding.unshift({id:uid("f"),title:t,goal:g,raised:0,verified:false});$("fTitle").value="";$("fGoal").value="";renderFunding();note("Request saved as Unverified.")},
+  donate:id=>{const f=find("funding",id);if(!f)return;f.raised=Math.min(f.goal,f.raised+500);save();renderFunding();toast("Demo counter +500. No real payment made.")},
+  verify:id=>{if(!admin)return;const f=find("funding",id);if(!f)return;f.verified=!f.verified;save();renderFunding();renderAdmin();toast("Preview status changed.")},
+  addapp:()=>{const s=$("aSub").value.trim(),d=$("aDet").value.trim();if(!need(s&&d,"Fill in both subject and details."))return;
+    S.apps.unshift({id:uid("a"),uid:S.user.id,name:S.user.name,sub:s,det:d});$("aSub").value="";$("aDet").value="";renderApps();renderAlerts();note("Application saved.")},
+  addstudy:()=>{const n=$("sName").value.trim();if(!need(n,"Enter a group name."))return;
+    S.study.unshift({id:uid("s"),uid:S.user.id,name:n,res:$("sRes").value.trim()||"General notes"});$("sName").value="";$("sRes").value="";renderStudy();renderAlerts();note("Study group created.")},
+  studynote:id=>{const s=find("study",id);if(s)note('Opened study note: "'+s.name+'" (local preview).')},
+  login:n=>{S.user.name=n;save();syncUser();note("Profile name set to "+n+".")},
+  saveprof:()=>{const n=$("pName").value.trim();if(!need(n,"Enter your name first."))return;S.user.name=n;S.user.bio=$("pBio").value.trim();save();syncUser();note("Profile saved.")},
+  clearask:()=>{$("clearBox").style.display="block"},
+  clearno:()=>{$("clearBox").style.display="none"},
+  clearyes:()=>{try{localStorage.removeItem(KEY)}catch(e){}S=def();failed=false;openId=null;$("storageAlert").style.display="none";$("clearBox").style.display="none";renderAll();toast("تمام ڈیٹا صاف ہو گیا (All data cleared).")}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const f=ACT[b.dataset.act];if(f)f(b.dataset.id)});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="chatIn"){e.preventDefault();ACT.send()}else if(e.target.id==="pin"){e.preventDefault();ACT.unlock()}});
+renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+</script>
+</body>
+</html>
